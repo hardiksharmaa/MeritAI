@@ -1,0 +1,23 @@
+{
+  "name": "meritai",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "docker:up": "docker compose -f docker/docker-compose.yml up -d",
+    "docker:down": "docker compose -f docker/docker-compose.yml down",
+    "docker:logs": "docker compose -f docker/docker-compose.yml logs -f",
+    "dev:web": "npm --workspace apps/web run dev",
+    "dev:api": "npm --workspace apps/api run dev",
+    "build:web": "npm --workspace apps/web run build",
+    "build:api": "npm --workspace apps/api run build",
+    "db:generate": "npm --workspace packages/db run db:generate",
+    "db:migrate": "npm --workspace packages/db run db:migrate",
+    "db:push": "npm --workspace packages/db run db:push",
+    "lint": "npm --workspace apps/web run lint && npm --workspace apps/api run lint",
+    "typecheck": "npm --workspace apps/web run typecheck && npm --workspace apps/api run typecheck"
+  }
+}
