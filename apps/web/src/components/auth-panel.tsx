@@ -56,25 +56,25 @@ export const AuthPanel = () => {
 
   if (!session?.user) {
     return (
-      <div className="flex flex-col gap-3">
-        <p className="text-sm">You are not signed in.</p>
-        <div className="flex gap-2">
+      <div className="flex flex-col gap-4">
+        <p className="text-sm text-[var(--muted-ink)]">You are not signed in.</p>
+        <div className="flex flex-wrap gap-2">
           <button
-            className="rounded-md bg-black px-3 py-2 text-sm text-white"
+            className="rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:translate-y-[-1px]"
             onClick={() => signIn('google')}
             type="button"
           >
             Sign in with Google
           </button>
           <button
-            className="rounded-md border border-zinc-300 px-3 py-2 text-sm"
+            className="rounded-full border border-white/20 bg-white px-4 py-2 text-sm font-semibold text-[var(--ink)] shadow-sm transition hover:border-white/60 disabled:cursor-not-allowed disabled:opacity-60"
             onClick={() => signIn('github')}
             type="button"
           >
             Sign in with GitHub
           </button>
           <button
-            className="rounded-md border border-zinc-300 px-3 py-2 text-sm"
+            className="rounded-full border border-white/30 bg-transparent px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-60"
             onClick={() =>
               signIn('credentials', {
                 email: 'recruiter@local.dev',
@@ -91,27 +91,32 @@ export const AuthPanel = () => {
   }
 
   return (
-    <div className="flex w-full max-w-xl flex-col gap-3 rounded-lg border border-zinc-200 bg-white p-4">
-      <p className="text-sm font-medium">Signed in as {session.user.email}</p>
-      <p className="text-sm text-zinc-600">Role: {session.user.role}</p>
+    <div className="flex w-full flex-col gap-3">
+      <div className="rounded-2xl border border-[var(--stroke)] bg-white/80 p-4">
+        <p className="text-sm font-semibold">Signed in as</p>
+        <p className="text-sm text-[var(--muted-ink)]">{session.user.email}</p>
+        <p className="mt-2 text-xs uppercase tracking-[0.2em] text-[var(--muted-ink)]">
+          Role: {session.user.role}
+        </p>
+      </div>
 
       <div className="flex flex-wrap gap-2">
         <button
-          className="rounded-md bg-black px-3 py-2 text-sm text-white"
+          className="rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:translate-y-[-1px]"
           onClick={syncSession}
           type="button"
         >
           Create API Session Cookie
         </button>
         <button
-          className="rounded-md border border-zinc-300 px-3 py-2 text-sm"
+          className="rounded-full border border-white/20 bg-white px-4 py-2 text-sm font-semibold text-[var(--ink)] shadow-sm transition hover:border-[var(--accent-deep)] disabled:cursor-not-allowed disabled:opacity-60"
           onClick={testApi}
           type="button"
         >
           Test Protected API
         </button>
         <button
-          className="rounded-md border border-zinc-300 px-3 py-2 text-sm"
+          className="rounded-full border border-[var(--stroke)] bg-white px-4 py-2 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--ink)]"
           onClick={async () => {
             await clearSession();
             await signOut({ callbackUrl: '/' });
@@ -122,8 +127,8 @@ export const AuthPanel = () => {
         </button>
       </div>
 
-      {syncMessage ? <p className="text-sm text-zinc-700">{syncMessage}</p> : null}
-      {apiMessage ? <p className="text-sm text-zinc-700">{apiMessage}</p> : null}
+      {syncMessage ? <p className="text-sm text-[var(--muted-ink)]">{syncMessage}</p> : null}
+      {apiMessage ? <p className="text-sm text-[var(--muted-ink)]">{apiMessage}</p> : null}
     </div>
   );
 };

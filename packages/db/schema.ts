@@ -1,4 +1,4 @@
-import { pgTable, uuid, text, timestamp, jsonb, real } from 'drizzle-orm/pg-core';
+import { pgTable, uuid, text, timestamp, jsonb, real, integer } from 'drizzle-orm/pg-core';
 
 export const users = pgTable('users', {
   id: uuid('id').primaryKey().defaultRandom(),
@@ -19,13 +19,15 @@ export const jobPosts = pgTable('job_posts', {
   title: text('title').notNull(),
   description: text('description').notNull(),
   requiredSkills: jsonb('required_skills').notNull(),
+  topCandidateLimit: integer('top_candidate_limit'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 });
 
 export const candidates = pgTable('candidates', {
   id: uuid('id').primaryKey().defaultRandom(),
+  jobId: uuid('job_id').notNull(),
   name: text('name').notNull(),
-  email: text('email').notNull().unique(),
+  email: text('email').notNull(),
   resumeUrl: text('resume_url').notNull(),
   parsedData: jsonb('parsed_data'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),

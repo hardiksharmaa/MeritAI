@@ -13,6 +13,9 @@ const envSchema = z.object({
   JWT_SECRET: z.string().min(32),
   JWT_EXPIRES_IN: z.string().default('7d'),
   INTERNAL_API_KEY: z.string().min(24),
+  SUPABASE_URL: z.string().url(),
+  SUPABASE_SERVICE_ROLE_KEY: z.string().min(20),
+  SUPABASE_BUCKET: z.string().min(2),
 });
 
 const parsed = envSchema.safeParse(process.env);

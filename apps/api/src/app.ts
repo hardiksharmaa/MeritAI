@@ -5,8 +5,12 @@ import helmet from 'helmet';
 import pinoHttp from 'pino-http';
 
 import { authRouter } from './api/auth.routes.js';
+import { companyRouter } from './api/company.routes.js';
+import { jobRouter } from './api/job.routes.js';
+import { resumeRouter } from './api/resume.routes.js';
 import { env } from './config/env.js';
 import { logger } from './config/logger.js';
+import { HttpError } from './utils/errors.js';
 
 export const app = express();
 
@@ -51,8 +55,15 @@ app.get('/health', (_req, res) => {
 });
 
 app.use('/api/v1/auth', authRouter);
+app.use('/api/v1/companies', companyRouter);
+app.use('/api/v1/jobs', jobRouter);
+app.use('/api/v1/resumes', resumeRouter);
 
 app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+  if (err instanceof HttpError) {
+    return res.status(err.status).json({ message: err.message, details: err.details });
+  }
+
   logger.error({ err }, 'Unhandled application error');
-  res.status(500).json({ message: 'Internal server error' });
+  return res.status(500).json({ message: 'Internal server error' });
 });
